@@ -1,0 +1,21 @@
+id,ident,name,type,iso_country
+6523,00A,Total RF Heliport,heliport,US
+323361,00AA,Aero B Ranch Airport,small_airport,US
+6524,00AK,Lowell Field,small_airport,US
+6525,00AL,Epps Airpark,small_airport,US
+506791,00AN,Katmai Lodge Airport,small_airport,US
+28477,CA-0002,Pourvoirie Joncas Airstrip,small_airport,CA
+35358,CA-0015,Maxville Airport,small_airport,CA
+39673,CA-0027,Danville Airport,small_airport,CA
+42744,CA-0043,1669 Diamondview Road Private Strip,small_airport,CA
+353693,CA-0056,Saint-Bernard-de-Lacolle Airport,small_airport,CA
+35134,EG34,Ledbury Airfield,small_airport,GB
+308207,EG3L,Milfield Glider Field,small_airport,GB
+3075,EG74,Bruntingthorpe Aerodrome,small_airport,GB
+2385,EGAA,Belfast International Airport,large_airport,GB
+2386,EGAB,Enniskillen/St Angelo Airport,medium_airport,GB
+6541,00IS,Hayenga's Cant Find Farms Airport,closed,US
+306974,BE-0005,RAF Castle Camps,closed,GB
+28476,CA-0001,Lac-des-Loups Airport,closed,CA
+6523,00A,Total RF Heliport,heliport,US
+-1,00AA,Aero B Ranch Airport,small_airport,

@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 620" width="1240" height="620" font-family="Helvetica, Arial, sans-serif" fill="#111827">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#374151"/>
+    </marker>
+  </defs>
+
+  <rect width="1240" height="620" fill="#ffffff"/>
+
+  <!-- Title -->
+  <text x="20" y="38" font-size="22" font-weight="bold">OurAirports ETL pipeline: architecture</text>
+  <text x="20" y="62" font-size="13" fill="#4b5563">Counts open airports by country. Dashed boxes are Docker containers; grey boxes live on the host machine.</text>
+
+  <!-- ===== Host input ===== -->
+  <rect x="20" y="160" width="180" height="150" rx="8" fill="#f3f4f6" stroke="#6b7280" stroke-width="1.5"/>
+  <text x="110" y="186" font-size="15" font-weight="bold" text-anchor="middle">Sample input</text>
+  <text x="110" y="210" font-size="13" text-anchor="middle" font-family="Menlo, monospace">data/</text>
+  <text x="110" y="230" font-size="12" text-anchor="middle" font-family="Menlo, monospace">airports.csv</text>
+  <text x="110" y="248" font-size="12" text-anchor="middle" font-family="Menlo, monospace">countries.csv</text>
+  <text x="110" y="276" font-size="11" text-anchor="middle" fill="#4b5563">mounted read-only</text>
+  <text x="110" y="292" font-size="11" text-anchor="middle" fill="#4b5563">at /app/data</text>
+  <text x="110" y="330" font-size="12" text-anchor="middle" fill="#4b5563">Host directory</text>
+
+  <!-- ===== ETL container ===== -->
+  <rect x="250" y="95" width="750" height="285" rx="12" fill="#eef4ff" stroke="#1e3a8a" stroke-width="1.8" stroke-dasharray="8 6"/>
+  <text x="625" y="122" font-size="15" font-weight="bold" text-anchor="middle" fill="#1e3a8a">ETL container: ourairports-etl image (python:3.13-slim + uv)</text>
+
+  <!-- Extract -->
+  <rect x="280" y="150" width="160" height="180" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="1.8"/>
+  <text x="360" y="178" font-size="17" font-weight="bold" text-anchor="middle">Extract</text>
+  <text x="360" y="198" font-size="12" text-anchor="middle" font-family="Menlo, monospace" fill="#2563eb">extract()</text>
+  <text x="360" y="228" font-size="12" text-anchor="middle">Read both CSVs</text>
+  <text x="360" y="246" font-size="12" text-anchor="middle">with pandas</text>
+  <text x="360" y="274" font-size="12" text-anchor="middle">Keep "NA" codes</text>
+  <text x="360" y="292" font-size="12" text-anchor="middle">as text (Namibia,</text>
+  <text x="360" y="310" font-size="12" text-anchor="middle">North America)</text>
+
+  <!-- Transform -->
+  <rect x="510" y="150" width="230" height="180" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="1.8"/>
+  <text x="625" y="178" font-size="17" font-weight="bold" text-anchor="middle">Transform</text>
+  <text x="625" y="198" font-size="12" text-anchor="middle" font-family="Menlo, monospace" fill="#2563eb">transform()</text>
+  <text x="526" y="226" font-size="12">• Drop duplicate airport ids</text>
+  <text x="526" y="246" font-size="12">• Reject missing / unknown</text>
+  <text x="538" y="262" font-size="12">country codes</text>
+  <text x="526" y="282" font-size="12">• Exclude closed airports</text>
+  <text x="526" y="302" font-size="12">• Join on country code</text>
+  <text x="526" y="322" font-size="12">• Count airports by country</text>
+
+  <!-- Load -->
+  <rect x="810" y="150" width="160" height="180" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="1.8"/>
+  <text x="890" y="178" font-size="17" font-weight="bold" text-anchor="middle">Load</text>
+  <text x="890" y="198" font-size="12" text-anchor="middle" font-family="Menlo, monospace" fill="#2563eb">load()</text>
+  <text x="890" y="218" font-size="12" text-anchor="middle">Write summary CSV</text>
+  <text x="890" y="256" font-size="11" text-anchor="middle" font-family="Menlo, monospace" fill="#2563eb">load_to_database()</text>
+  <text x="890" y="276" font-size="12" text-anchor="middle">Replace table</text>
+  <text x="890" y="294" font-size="12" text-anchor="middle">(only if DB_HOST</text>
+  <text x="890" y="312" font-size="12" text-anchor="middle">is set)</text>
+
+  <!-- ===== Host output ===== -->
+  <rect x="1050" y="160" width="170" height="150" rx="8" fill="#f3f4f6" stroke="#6b7280" stroke-width="1.5"/>
+  <text x="1135" y="186" font-size="15" font-weight="bold" text-anchor="middle">Saved output</text>
+  <text x="1135" y="210" font-size="13" text-anchor="middle" font-family="Menlo, monospace">output/</text>
+  <text x="1135" y="230" font-size="11" text-anchor="middle" font-family="Menlo, monospace">airport_summary.csv</text>
+  <text x="1135" y="258" font-size="11" text-anchor="middle" fill="#4b5563">mounted at /app/output</text>
+  <text x="1135" y="276" font-size="11" text-anchor="middle" fill="#4b5563">persists after the</text>
+  <text x="1135" y="292" font-size="11" text-anchor="middle" fill="#4b5563">container exits</text>
+  <text x="1135" y="330" font-size="12" text-anchor="middle" fill="#4b5563">Host directory</text>
+
+  <!-- ===== Main flow arrows ===== -->
+  <line x1="200" y1="235" x2="278" y2="235" stroke="#374151" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <text x="239" y="227" font-size="11" text-anchor="middle" fill="#374151">CSV</text>
+
+  <line x1="440" y1="235" x2="508" y2="235" stroke="#374151" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <text x="475" y="213" font-size="11" text-anchor="middle" fill="#374151">2 pandas</text>
+  <text x="475" y="227" font-size="11" text-anchor="middle" fill="#374151">DataFrames</text>
+
+  <line x1="740" y1="235" x2="808" y2="235" stroke="#374151" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <text x="775" y="213" font-size="11" text-anchor="middle" fill="#374151">summary</text>
+  <text x="775" y="227" font-size="11" text-anchor="middle" fill="#374151">DataFrame</text>
+
+  <line x1="970" y1="235" x2="1048" y2="235" stroke="#374151" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <text x="1009" y="227" font-size="11" text-anchor="middle" fill="#374151">CSV</text>
+
+  <!-- ===== Host .env ===== -->
+  <rect x="20" y="450" width="230" height="80" rx="8" fill="#f3f4f6" stroke="#6b7280" stroke-width="1.5"/>
+  <text x="135" y="474" font-size="14" font-weight="bold" text-anchor="middle">.env (from .env.example)</text>
+  <text x="135" y="494" font-size="11" text-anchor="middle" font-family="Menlo, monospace">DB_HOST, DB_PORT, DB_USER,</text>
+  <text x="135" y="510" font-size="11" text-anchor="middle" font-family="Menlo, monospace">DB_PASSWORD, DB_NAME</text>
+  <text x="135" y="550" font-size="12" text-anchor="middle" fill="#4b5563">Host file (compose only)</text>
+  <path d="M250,490 L360,490 L360,382" fill="none" stroke="#374151" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+  <text x="368" y="425" font-size="11" fill="#374151">environment</text>
+  <text x="368" y="439" font-size="11" fill="#374151">variables</text>
+
+  <!-- ===== Terminal output ===== -->
+  <rect x="470" y="450" width="250" height="80" rx="8" fill="#f3f4f6" stroke="#6b7280" stroke-width="1.5"/>
+  <text x="595" y="474" font-size="14" font-weight="bold" text-anchor="middle">Terminal (stdout)</text>
+  <text x="595" y="494" font-size="12" text-anchor="middle">Summary table + run metrics:</text>
+  <text x="595" y="512" font-size="12" text-anchor="middle">read, rejected, written, elapsed</text>
+  <line x1="595" y1="380" x2="595" y2="448" stroke="#374151" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <text x="603" y="420" font-size="11" fill="#374151">text log</text>
+
+  <!-- ===== Database container ===== -->
+  <rect x="760" y="420" width="460" height="170" rx="12" fill="#f5f3ff" stroke="#6d28d9" stroke-width="1.8" stroke-dasharray="8 6"/>
+  <text x="990" y="446" font-size="14" font-weight="bold" text-anchor="middle" fill="#5b21b6">DB container: mariadb:11.4 (docker compose, optional)</text>
+
+  <rect x="805" y="470" width="170" height="80" rx="8" fill="#ffffff" stroke="#6d28d9" stroke-width="1.8"/>
+  <text x="890" y="496" font-size="13" font-weight="bold" text-anchor="middle">airports database</text>
+  <text x="890" y="516" font-size="12" text-anchor="middle">table</text>
+  <text x="890" y="534" font-size="11" text-anchor="middle" font-family="Menlo, monospace">airport_summary</text>
+
+  <rect x="1030" y="470" width="170" height="80" rx="8" fill="#f3f4f6" stroke="#6b7280" stroke-width="1.5"/>
+  <text x="1115" y="494" font-size="13" font-weight="bold" text-anchor="middle">db_data volume</text>
+  <text x="1115" y="514" font-size="11" text-anchor="middle" fill="#4b5563">Docker named volume;</text>
+  <text x="1115" y="530" font-size="11" text-anchor="middle" fill="#4b5563">persists after exit</text>
+
+  <line x1="975" y1="510" x2="1028" y2="510" stroke="#374151" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <text x="1002" y="502" font-size="11" text-anchor="middle" fill="#374151">stored</text>
+
+  <line x1="890" y1="330" x2="890" y2="468" stroke="#374151" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <text x="898" y="398" font-size="11" fill="#374151">SQL rows over TCP 3306</text>
+  <text x="898" y="412" font-size="11" fill="#374151">(SQLAlchemy + PyMySQL)</text>
+</svg>

@@ -1,0 +1,32 @@
+# Runs the pipeline and also loads the summary into MariaDB (MySQL-compatible).
+# MariaDB is used because MySQL 8.4 needs more memory than small Docker VMs allow.
+# Usage: cp .env.example .env && docker compose run --rm etl
+services:
+  db:
+    image: mariadb:11.4
+    environment:
+      MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD}
+      MARIADB_DATABASE: ${DB_NAME}
+      MARIADB_USER: ${DB_USER}
+      MARIADB_PASSWORD: ${DB_PASSWORD}
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 180s
+    volumes:
+      - db_data:/var/lib/mysql
+
+  etl:
+    build: .
+    env_file: .env
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - ./data:/app/data:ro
+      - ./output:/app/output
+
+volumes:
+  db_data:
